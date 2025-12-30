@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafePaws</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <img src="paw.jpg" alt="logo">
+            SafePaws
+        </div>
+        <div class="nav-links">
+            <a onclick="showSection('home')">Home</a>
+            <a onclick="showSection('about')">About Us</a>
+            
+            <a onclick="openCommunityGuidelines()">Community Guidelines</a>
+
+            <button class="signin-btn">Sign In</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HOME -->
+    <section id="home" class="active">
+        <div class="grid">
+            <div class="box" onclick="boxClick('Colour Coded Markers')">Canine Care Request</div>
+            <div class="box" onclick="boxClick('Dog Profile')">Dog Profile</div>
+            <div class="box" onclick="boxClick('One Tap Report')">One Tap Report</div>
+            <div class="box" onclick="boxClick('Emergency Guide')">Emergency Guide</div>
+            <div class="box" onclick="boxClick('Awareness & Precaution')">Awareness & Precaution</div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="about-title">About SafePaws</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <div class="about-icon">💙</div>
+                <div>
+                    <h3>Our Mission</h3>
+                    <p>To promote safer streets through awareness, responsibility, and smart reporting.</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon">👥</div>
+                <div>
+                    <h3>Community Driven</h3>
+                    <p>Building a connected network of responsible pet lovers.</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon">🛡️</div>
+                <div>
+                    <h3>Safety First</h3>
+                    <p>Helping prevent incidents through early awareness and education.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CANINE CARE FORM MODAL -->
+<div id="canineForm" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeForm()">&times;</span>
+
+        <h2>Canine Care Request</h2>
+
+        <form id="careForm">
+            <label>📍 Location <span>*</span></label>
+            <input type="text" id="location" placeholder="Enter location">
+
+            <label>🐕 Number of Dogs <span>*</span></label>
+            <input type="number" id="count" min="1" placeholder="Eg: 3">
+
+            <label>🐶 Dog Behaviour <span>*</span></label>
+            <div class="radio-group">
+                <label><input type="radio" name="behavior" value="Calm"> Calm</label>
+                <label><input type="radio" name="behavior" value="Aggressive"> Aggressive</label>
+                <label><input type="radio" name="behavior" value="Injured"> Injured</label>
+            </div>
+
+            <label>📷 Upload Photo (Optional)</label>
+            <input type="file" accept="image/*">
+
+            <label>📝 Short Description (Optional)</label>
+            <textarea rows="3" placeholder="Any additional info..."></textarea>
+
+            <button type="button" onclick="submitForm()">Submit Request</button>
+        </form>
+    </div>
+</div>
+<section id="dogProfile" class="profile-section">
+    <h2 class="profile-title">Community Dog Profiles</h2>
+
+    <div class="profile-container">
+
+        <!-- Dog Card -->
+        <div class="dog-card">
+            <img src="st1.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DA-001</h3>
+                <p><strong>Area:</strong> kumudham street </p>
+                <p><strong>Gender:</strong> Female</p>
+                <p><strong>Vaccinated:</strong> Yes</p>
+                <p><strong>Sterilized:</strong> Yes</p>
+                <p><strong>Aggression Level:</strong> Low</p>
+                <p><strong>Health Status:</strong> injured</p>
+                <p class="update">Last Updated: 2 days ago</p>
+            </div>
+        </div>
+
+        <!-- Duplicate this block for more dogs -->
+        <div class="dog-card">
+            <img src="st3.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DP-002</h3>
+                <p><strong>Area:</strong>kurinji street</p>
+                <p><strong>Gender:</strong> Male</p>
+                <p><strong>Vaccinated:</strong> No</p>
+                <p><strong>Sterilized:</strong> No</p>
+                <p><strong>Aggression Level:</strong> Medium</p>
+                <p><strong>Health Status:</strong> </p>
+                <p class="update">Last Updated: 1 day ago</p>
+            </div>
+        </div>
+
+        <!-- Add more cards up to 20 as needed -->
+         <div class="dog-card">
+            <img src="st2.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DV-002</h3>
+                <p><strong>Area:</strong> mullai street</p>
+                <p><strong>Gender:</strong> Female</p>
+                <p><strong>Vaccinated:</strong> No</p>
+                <p><strong>Sterilized:</strong> No</p>
+                <p><strong>Aggression Level:</strong> Medium</p>
+                <p><strong>Health Status:</strong> Injured</p>
+                <p class="update">Last Updated: 2 day ago</p>
+            </div>
+
+    </div>
+    <div class="dog-card">
+            <img src="st4.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DA-002</h3>
+                <p><strong>Area:</strong> Alwar street</p>
+                <p><strong>Gender:</strong> Male</p>
+                <p><strong>Vaccinated:</strong> No</p>
+                <p><strong>Sterilized:</strong> No</p>
+                <p><strong>Aggression Level:</strong> Medium</p>
+                <p><strong>Health Status:</strong> Healthy</p>
+                <p class="update">Last Updated: 2 days ago</p>
+            </div>
+
+    </div>
+    <div class="dog-card">
+            <img src="st5.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DVI-002</h3>
+                <p><strong>Area:</strong> thamarai street</p>
+                <p><strong>Gender:</strong> Female</p>
+                <p><strong>Vaccinated:</strong> No</p>
+                <p><strong>Sterilized:</strong> No</p>
+                <p><strong>Aggression Level:</strong> Medium</p>
+                <p><strong>Health Status:</strong> To be under Observation</p>
+                <p class="update">Last Updated: 1 day ago</p>
+            </div>
+
+    </div>
+   <div class="dog-card">
+            <img src="st6.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DM-002</h3>
+                <p><strong>Area:</strong> rainbow street</p>
+                <p><strong>Gender:</strong> Male</p>
+                <p><strong>Vaccinated:</strong> No</p>
+                <p><strong>Sterilized:</strong> No</p>
+                <p><strong>Aggression Level:</strong> Medium</p>
+                <p><strong>Health Status:</strong> Healthy</p>
+                <p class="update">Last Updated: 2 days ago</p>
+            </div>
+
+    </div>
+    <div class="dog-card">
+            <img src="st7.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DT-002</h3>
+                <p><strong>Area:</strong> mangal street</p>
+                <p><strong>Gender:</strong> Female</p>
+                <p><strong>Vaccinated:</strong> No</p>
+                <p><strong>Sterilized:</strong> No</p>
+                <p><strong>Aggression Level:</strong> Medium</p>
+                <p><strong>Health Status:</strong> Healthy</p>
+                <p class="update">Last Updated: 3 days  ago</p>
+            </div>
+
+    </div>
+    <div class="dog-card">
+            <img src="st8.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DTM-002</h3>
+                <p><strong>Area:</strong> Radha street</p>
+                <p><strong>Gender:</strong> Male</p>
+                <p><strong>Vaccinated:</strong> No</p>
+                <p><strong>Sterilized:</strong> No</p>
+                <p><strong>Aggression Level:</strong> Medium</p>
+                <p><strong>Health Status:</strong> Injured</p>
+                <p class="update">Last Updated: week ago</p>
+            </div>
+
+    </div>
+    <div class="dog-card">
+            <img src="st9.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DP-002</h3>
+                <p><strong>Area:</strong>  Krishna street</p>
+                <p><strong>Gender:</strong> Female</p>
+                <p><strong>Vaccinated:</strong> No</p>
+                <p><strong>Sterilized:</strong> No</p>
+                <p><strong>Aggression Level:</strong> Medium</p>
+                <p><strong>Health Status:</strong> Healthy</p>
+                <p class="update">Last Updated: 4 days ago</p>
+            </div>
+
+    </div>
+    <div class="dog-card">
+            <img src="st10.jpeg" alt="Dog Image">
+            <div class="dog-info">
+                <h3>Dog ID: DR-002</h3>
+                <p><strong>Area:</strong> Ramakrishna street</p>
+                <p><strong>Gender:</strong> male</p>
+                <p><strong>Vaccinated:</strong> No</p>
+                <p><strong>Sterilized:</strong> No</p>
+                <p><strong>Aggression Level:</strong> Medium</p>
+                <p><strong>Health Status:</strong> Healthy</p>
+                <p class="update">Last Updated: 5 days ago</p>
+            </div>
+
+    </div>
+    
+</section>
+<section id="awareness" class="safety-section">
+    <h2>🐾 Awareness & Precaution</h2>
+
+    <div class="safety-grid">
+
+        <div class="safety-card">
+            <h3>⚠️ General Safety</h3>
+            <ul>
+                <li>Avoid staring directly at stray dogs</li>
+                <li>Do not run or shout near them</li>
+                <li>Never disturb sleeping or feeding dogs</li>
+                <li>Stay calm and walk away slowly</li>
+            </ul>
+        </div>
+
+        <div class="safety-card">
+            <h3>🌞 Summer Precautions</h3>
+            <ul>
+                <li>Avoid touching dogs resting in shade</li>
+                <li>Keep water bowls outside homes</li>
+                <li>Do not pour water suddenly</li>
+                <li>Avoid peak heat hours</li>
+            </ul>
+        </div>
+
+        <div class="safety-card">
+            <h3>🌧️ Monsoon Precautions</h3>
+            <ul>
+                <li>Dogs may become territorial</li>
+                <li>Avoid flooded or dark areas</li>
+                <li>Wear covered footwear</li>
+                <li>Maintain safe distance</li>
+            </ul>
+        </div>
+
+        <div class="safety-card">
+            <h3>🍗 Feeding Guidelines</h3>
+            <ul>
+                <li>Place food away from footpaths</li>
+                <li>Do not hand-feed directly</li>
+                <li>Avoid spicy or spoiled food</li>
+                <li>Feed at fixed locations</li>
+            </ul>
+        </div>
+
+        <div class="safety-card">
+            <h3>🎾 Playing & Interaction</h3>
+            <ul>
+                <li>Do not tease or chase dogs</li>
+                <li>Avoid sudden movements</li>
+                <li>Do not disturb puppies</li>
+                <li>Teach children safe behavior</li>
+            </ul>
+        </div>
+
+        <div class="safety-card emergency">
+            <h3>🚨 In Case of Danger</h3>
+            <ul>
+                <li>Stand still, avoid panic</li>
+                <li>Use bag or object as shield</li>
+                <li>Move away slowly</li>
+                <li>Wash wounds & seek medical help</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!--one tap report-->
+<!-- REPORT DOG INCIDENT SECTION -->
+<section id="reportIncident" class="report-section">
+
+    <h2 class="report-title">Report Dog Incident</h2>
+
+    <form id="reportForm" class="report-form">
+
+        <label>Type of Incident <span>*</span></label>
+        <select id="incidentType" required>
+            <option value="">Select</option>
+            <option>Dog Bite</option>
+            <option>Aggressive Behaviour</option>
+            <option>Injured Dog</option>
+            <option>Chasing / Threatening</option>
+            <option>Other</option>
+        </select>
+
+        <label>Date & Time <span>*</span></label>
+        <input type="datetime-local" id="incidentTime" required>
+
+        <label>Location <span>*</span></label>
+        <input type="text" id="incidentLocation" placeholder="Enter location" required>
+
+        <label>Number of Dogs <span>*</span></label>
+        <input type="number" id="dogCount" min="1" required>
+
+        <label>Dog Behaviour <span>*</span></label>
+        <select id="dogBehaviour" required>
+            <option value="">Select</option>
+            <option>Calm</option>
+            <option>Aggressive</option>
+            <option>Injured</option>
+            <option>Unpredictable</option>
+        </select>
+
+        <label>Upload Image / Video (Optional)</label>
+        <input type="file" id="incidentMedia" accept="image/*,video/*">
+
+        <label>Your Name (Optional)</label>
+        <input type="text" id="reporterName">
+
+        <label>Contact Number (Optional)</label>
+        <input type="tel" id="reporterContact">
+
+        <button type="button" onclick="submitIncident()">Submit Report</button>
+    </form>
+</section>
+
+<section id="emergency-guide" class="emergency-section">
+    <h2>🚨 Emergency Guide: What To Do After a Dog Bite</h2>
+
+    <div class="emergency-grid">
+
+        <div class="emergency-card">
+            <h3>🟢 Stay Calm</h3>
+            <p>Do not panic or run. Move away slowly from the dog.</p>
+        </div>
+
+        <div class="emergency-card">
+            <h3>🧼 Wash the Wound</h3>
+            <p>Clean with running water and soap for 10–15 minutes.</p>
+        </div>
+
+        <div class="emergency-card">
+            <h3>🩹 Control Bleeding</h3>
+            <p>Apply gentle pressure using clean cloth or bandage.</p>
+        </div>
+
+        <div class="emergency-card">
+            <h3>🏥 Seek Medical Help</h3>
+            <p>Visit hospital immediately for anti-rabies and tetanus shots.</p>
+        </div>
+
+        <div class="emergency-card">
+            <h3>🐕 Observe the Dog</h3>
+            <p>Note dog’s location and behavior. Do not try to catch it.</p>
+        </div>
+
+        <div class="emergency-card danger">
+            <h3>❌ Never Do This</h3>
+            <p>Do NOT apply turmeric, oil, or home remedies.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="community-guidelines" class="community-section">
+    <h2>🤝 Community Guidelines</h2>
+
+    <div class="guideline-box">
+        <h3>🐾 Respect All Animals</h3>
+        <p>Do not harm, tease, or provoke street dogs or any animals.</p>
+    </div>
+
+    <div class="guideline-box">
+        <h3>🚫 No Violence</h3>
+        <p>Physical abuse, stone throwing, or harassment of animals is strictly prohibited.</p>
+    </div>
+
+    <div class="guideline-box">
+        <h3>📢 Responsible Reporting</h3>
+        <p>Report only genuine cases. False alerts create panic and waste resources.</p>
+    </div>
+
+    <div class="guideline-box">
+        <h3>🤝 Community Support</h3>
+        <p>Work together with neighbors to help injured or sick animals.</p>
+    </div>
+
+    <div class="guideline-box">
+        <h3>🛑 Respect Public Safety</h3>
+        <p>Do not interfere with rescue operations or veterinary teams.</p>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+</main>
+
+<script src="index.js"></script>
+</body>
+</html>
